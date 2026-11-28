@@ -4,6 +4,10 @@ namespace Lesson8.Repositories.Interfaces;
 
 public interface IProductRepository
 {
+    /// <summary>
+    /// Получение всех объекто продукта из хранилища данных
+    /// </summary>
+    /// <returns></returns>
     Task<List<Product>> GetAllAsync();
     Task<Product> GetByIdAsync(Guid id);
     Task CreateAsync(Product product);
