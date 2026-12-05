@@ -7,7 +7,6 @@ namespace Lesson8.Controllers;
 
 [ApiController]
 [Route("[controller]")]
-//Обрабатывает запросы 
 public class ProductsController(IProductRepository productRepository) : ControllerBase
 {
     /// <summary>
