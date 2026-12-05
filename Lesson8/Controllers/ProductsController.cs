@@ -1,4 +1,5 @@
 using Lesson8.Exceptions;
+using Lesson8.Filters;
 using Lesson8.Model;
 using Lesson8.Repositories.Interfaces;
 using Microsoft.AspNetCore.Mvc;
@@ -7,6 +8,7 @@ namespace Lesson8.Controllers;
 
 [ApiController]
 [Route("[controller]")]
+[ServiceFilter(typeof(CacheResourceFilter))]
 public class ProductsController(IProductRepository productRepository) : ControllerBase
 {
     /// <summary>
@@ -22,9 +24,14 @@ public class ProductsController(IProductRepository productRepository) : Controll
     /// <response code="200">Список товаров успешно получен.</response>
     [HttpGet]
     [ProducesResponseType(typeof(IEnumerable<Product>), StatusCodes.Status200OK)]
-    public async Task<IEnumerable<Product>> GetAll()
+    public async Task<ActionResult<IEnumerable<Product>>> GetAll()
     {
-        return await productRepository.GetAllAsync();
+        await Task.Delay(1000);
+
+
+        var products = new List<Product>();
+
+        return Ok(products);
     }
 
     /// <summary>

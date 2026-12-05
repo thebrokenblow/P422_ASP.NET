@@ -1,4 +1,5 @@
 using Lesson8.Data;
+using Lesson8.Filters;
 using Lesson8.Repositories;
 using Lesson8.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -35,6 +36,10 @@ builder.Services.AddSwaggerGen(options =>
         options.IncludeXmlComments(xmlPath, includeControllerXmlComments: true);
     }
 });
+
+builder.Services.AddMemoryCache();
+builder.Services.AddScoped<CacheResourceFilter>();
+
 
 var app = builder.Build();
 
