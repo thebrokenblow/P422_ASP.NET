@@ -1,4 +1,5 @@
 using Lesson8.Data;
+using Lesson8.Filters;
 using Lesson8.Repositories;
 using Lesson8.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -13,10 +14,12 @@ string connection = builder.Configuration.GetConnectionString("DefaultConnection
 builder.Services.AddDbContext<StoreDbContext>(options =>
     options.UseNpgsql(connection));
 
+builder.Services.AddMemoryCache();
 builder.Services.AddTransient<IProductRepository, ProductRepository>();
 
 builder.Services.AddControllers();
 
+builder.Services.AddTransient<CacheResourceFilter>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
 {

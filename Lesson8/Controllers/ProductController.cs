@@ -1,10 +1,16 @@
 using Lesson8.Exceptions;
+using Lesson8.Filters;
 using Lesson8.Model;
 using Lesson8.Repositories.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using System.Net.Mime;
 
 namespace Lesson8.Controllers;
+
+
+//1.Фильтры Asp net Core MVC 
+
+
 
 /// <summary>
 /// Контроллер для управления товарами.
@@ -13,6 +19,7 @@ namespace Lesson8.Controllers;
 [ApiController]
 [Route("[controller]")]
 [Produces(MediaTypeNames.Application.Json)]
+[ServiceFilter(typeof(CacheResourceFilter))]
 public class ProductController(IProductRepository productRepository) : ControllerBase
 {
     /// <summary>
@@ -26,10 +33,24 @@ public class ProductController(IProductRepository productRepository) : Controlle
     /// </remarks>
     /// <returns>Коллекция всех товаров.</returns>
     /// <response code="200">Список товаров успешно получен.</response>
+    /// 
     [HttpGet]
     [ProducesResponseType(typeof(IEnumerable<Product>), StatusCodes.Status200OK)]
-    public async Task<IEnumerable<Product>> GetAll()
+    public async Task<ActionResult<IEnumerable<Product>>> GetAll()
     {
+        var products = new List<Product>
+        {
+            new Product()
+            {
+                Id = Guid.NewGuid(),
+                Name = "Name",
+                Description = "Description",
+                Price = 10000
+            }
+        };
+
+        return Ok(products);
+
         return await productRepository.GetAllAsync();
     }
 
